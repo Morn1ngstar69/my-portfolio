@@ -67,7 +67,6 @@ export default function App() {
           <h1 className="hero-name"><span className="name-sad">SAD</span><span className="name-man">MAN<span className="name-period">.</span></span></h1>
           <div className="hero-bottom-content">
             <div className="hero-role"><span className="eyebrow">SADMAN BIN RASHID</span><p>AI researcher <b>·</b> Data science <b>·</b> Creative developer</p></div>
-            <a className="circle-link" href="#about" aria-label="Scroll to discover"><span>SCROLL<br/>TO DISCOVER</span><b>↓</b></a>
           </div>
         </div>
         <div className="hero-side-note">CURIOUS BY NATURE / PRECISE BY DESIGN</div>
