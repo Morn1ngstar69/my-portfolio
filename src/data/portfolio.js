@@ -17,9 +17,10 @@ export const profile = {
 };
 
 export const collaborators = [
-  { name: 'JTI', context: 'Brand / project collaboration', logo: `${import.meta.env.BASE_URL}logos/jti.webp`, tone: 'light' },
-  { name: 'Akij Group', context: 'Brand / project collaboration', logo: `${import.meta.env.BASE_URL}logos/akij-group.webp`, tone: 'light' },
-  { name: 'AUST Career Development Club', context: 'Leadership & collaboration', logo: `${import.meta.env.BASE_URL}logos/aust-cdc.webp`, tone: 'dark' },
+  { name: 'JTI', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/jti.webp`, tone: 'light' },
+  { name: 'Akij Group', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/akij-group.webp`, tone: 'light' },
+  { name: 'AUST Career Development Club', context: 'Leadership & community', logo: `${import.meta.env.BASE_URL}logos/aust-cdc.webp`, tone: 'dark' },
+  { name: 'IEOM Society', context: 'Batch Ambassador · 6 months', logo: `${import.meta.env.BASE_URL}logos/ieom-society.png`, tone: 'light' },
   { name: 'AQUA Innovations & Co.', context: 'Current workplace', logo: `${import.meta.env.BASE_URL}logos/aqua.webp`, tone: 'light', current: true }
 ];
 
@@ -81,7 +82,8 @@ export const travels = [
     highlights: ['Sikkim border', 'Zero Point', 'Winter landscapes'],
     mood: 'sikkim',
     stamp: 'HIMALAYAS',
-    image: `${import.meta.env.BASE_URL}images/india.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-india.jpg`,
+    imageAlt: 'Snow-capped peaks in the Himalayas'
   },
   {
     number: '02',
@@ -92,7 +94,8 @@ export const travels = [
     highlights: ['Bangkok', 'Krabi', 'Phi Phi Islands', 'Maya Bay'],
     mood: 'thailand',
     stamp: 'ANDAMAN SEA',
-    image: `${import.meta.env.BASE_URL}images/thailand.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-thailand.jpg`,
+    imageAlt: 'Turquoise water and limestone cliffs at Maya Bay, Thailand'
   },
   {
     number: '03',
@@ -103,7 +106,8 @@ export const travels = [
     highlights: ['Langkawi', 'Petronas Towers', 'Go-karting'],
     mood: 'malaysia',
     stamp: 'TWO WORLDS',
-    image: `${import.meta.env.BASE_URL}images/malaysia.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-malaysia.jpg`,
+    imageAlt: 'The Petronas Towers above the Kuala Lumpur skyline'
   },
   {
     number: '04',
@@ -114,7 +118,8 @@ export const travels = [
     highlights: ['Gardens by the Bay', 'Sentosa Island', 'Forest Dome', 'Merlion Bay', 'Marina Bay'],
     mood: 'singapore',
     stamp: 'CITY / NATURE',
-    image: `${import.meta.env.BASE_URL}images/singapore.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-singapore.jpg`,
+    imageAlt: 'Marina Bay Sands and Gardens by the Bay at sunset in Singapore'
   },
   {
     number: '05',
@@ -125,7 +130,8 @@ export const travels = [
     highlights: ['Manila', 'Fort Santiago'],
     mood: 'philippines',
     stamp: 'INTRAMUROS',
-    image: `${import.meta.env.BASE_URL}images/philippines.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-philippines.jpg`,
+    imageAlt: 'A turquoise bay framed by limestone cliffs in the Philippines'
   },
   {
     number: '06',
@@ -136,6 +142,7 @@ export const travels = [
     highlights: ['Great Wall of China', 'Shanghai Tower', 'The Bund', 'Bund cruise'],
     mood: 'china',
     stamp: 'PAST / FUTURE',
-    image: `${import.meta.env.BASE_URL}images/china.webp`
+    image: `${import.meta.env.BASE_URL}images/travel-china.jpg`,
+    imageAlt: 'The Great Wall winding across wooded mountains in China'
   }
 ];

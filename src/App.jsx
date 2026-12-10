@@ -26,7 +26,7 @@ function CollaboratorStrip() {
     <div className="collab-heading"><span className="eyebrow">TRUSTED ENVIRONMENTS</span><h2 id="collab-title">Organizations & teams</h2><p>Professional experience, collaborations and community leadership.</p></div>
     <div className="logo-grid">{collaborators.map((item, i) => <Reveal key={item.name} delay={i * 65}><article className={`logo-card ${item.tone} ${item.current ? 'current' : ''}`}>
       <div className="logo-frame"><img src={item.logo} alt={`${item.name} logo`}/></div>
-      <div className="logo-meta"><span>{item.current ? 'CURRENTLY WORKING' : item.name === 'AUST Career Development Club' ? 'LEADERSHIP & COMMUNITY' : 'WORKED WITH'}</span><strong>{item.name}</strong></div>
+      <div className="logo-meta"><span>{item.current ? 'CURRENTLY WORKING' : item.context}</span><strong>{item.name}</strong></div>
       {item.current && <b className="current-dot" aria-label="Current workplace"/>}
     </article></Reveal>)}</div>
   </section>;
@@ -80,6 +80,10 @@ export default function App() {
 
       <CollaboratorStrip/>
 
+      <section className="signal-marquee" aria-label="Areas of focus">
+        <div className="signal-track"><span>RESEARCH <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b> MACHINE LEARNING <b>✳</b> BRAND COMMUNICATIONS <b>✳</b> HUMAN-CENTERED IDEAS <b>✳</b></span><span aria-hidden="true">RESEARCH <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b> MACHINE LEARNING <b>✳</b> BRAND COMMUNICATIONS <b>✳</b> HUMAN-CENTERED IDEAS <b>✳</b></span></div>
+      </section>
+
       <section className="section about-section" id="about">
         <Reveal><div className="section-head"><span className="eyebrow">01 — ABOUT</span><span className="section-index">THE PERSON BEHIND THE WORK</span></div></Reveal>
         <div className="about-grid">
@@ -92,6 +96,13 @@ export default function App() {
         <Reveal><div className="section-head"><span className="eyebrow">02 — EXPERIENCE</span><span className="section-index">WHERE I'VE CONTRIBUTED</span></div><h2 className="section-title">Experience that<br/><em>shapes perspective.</em></h2></Reveal>
         <div className="experience-layout"><div className="timeline">{experience.map((item, i) => <Reveal key={item.company} delay={i * 100}><article className="timeline-item"><div className="timeline-period">{item.period}</div><div className="timeline-content"><span className="timeline-marker"/><h3>{item.role}</h3><p className="company-line">{item.company} <span>· {item.place}</span></p><ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul></div></article></Reveal>)}</div>
         <div className="education-panel"><span className="eyebrow">EDUCATION</span>{education.map((item, i) => <Reveal key={item.period + item.qualification} delay={i * 70}><article className="education-item"><span>{item.period}</span><h3>{item.school}</h3><p>{item.qualification}</p></article></Reveal>)}<div className="award-note"><span>RECOGNITION / 2026</span><strong>Runner-up</strong><p>Undergraduate Research Poster Exhibition · AUST</p></div></div></div>
+      </section>
+
+      <section className="proof-rail" aria-label="Selected highlights">
+        <div className="proof-item"><strong>01</strong><span>Published research<br/>ACL Anthology · WiNLP</span></div>
+        <div className="proof-item"><strong>AI</strong><span>Applied machine learning<br/>Research to implementation</span></div>
+        <div className="proof-item"><strong>360°</strong><span>Cross-functional work<br/>Technology & communications</span></div>
+        <div className="proof-item"><strong>06</strong><span>Countries explored<br/>Curiosity beyond work</span></div>
       </section>
 
       <section className="section work-section" id="work">
@@ -119,8 +130,11 @@ export default function App() {
           <div className="travel-carousel" aria-roledescription="carousel" aria-label="Travel destinations">
             <div className="travel-stage">
               <article className={`travel-card travel-${activeTravel.mood}`} key={activeTravel.number}>
-                <div className="travel-card-art" aria-hidden="true">
-                  <img className="travel-card-photo" src={activeTravel.image} alt="" />
+                <div className="travel-card-art">
+                  <img className="travel-photo" src={activeTravel.image} alt={activeTravel.imageAlt} loading="lazy" decoding="async"/>
+                  <span className="travel-art-stamp" aria-hidden="true">{activeTravel.stamp}</span>
+                  <span className="travel-art-number" aria-hidden="true">{activeTravel.number} / 06</span>
+                  <span className="travel-art-coordinate" aria-hidden="true">TRAVEL JOURNAL · DESTINATION VIEW</span>
                 </div>
                 <div className="travel-card-copy">
                   <div className="travel-card-meta"><span>{activeTravel.region}</span><span>DESTINATION {activeTravel.number}</span></div>
