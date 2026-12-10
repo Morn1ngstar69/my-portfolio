@@ -22,7 +22,7 @@ The production website is generated in `dist/`.
 
 1. Import `Morn1ngstar69/my-portfolio` into Vercel, or push to `main` if the project is already connected.
 2. Use `npm run build` as the build command and `dist` as the output directory.
-3. The included `vercel.json` contains the Vite build and single-page app rewrite settings.
+3. The included `vercel.json` configures the Vite build and output directory.
 
 The project can also be deployed to Netlify with the same build command and publish directory.
 
