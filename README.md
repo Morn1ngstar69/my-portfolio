@@ -39,6 +39,7 @@ If your repository name changes, update the `base` value in `vite.config.js` to 
 ## Content and assets
 
 - Edit `src/data/portfolio.js` to update profile text, work history, education, projects, publication, skills and organization list.
+- The single-page site sitemap is in `public/sitemap.xml`; `public/robots.txt` points crawlers to it.
 - The homepage uses one supplied portrait (`public/images/sadman-hero.webp`) and six representative travel destination photos in `public/images/travel-*.jpg`. Replace these with personal trip photos whenever available.
 - Organization logos are in `public/logos/`: `jti.webp`, `akij-group.webp`, `aust-cdc.webp`, `aqua.webp`, and `ieom-society.png`.
 - Replace an image while keeping its filename to preserve the current layout.

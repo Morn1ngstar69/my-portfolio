@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sadman-bin-rashid.vercel.app/sitemap.xml
