@@ -962,7 +962,7 @@ const AuthorIntro = () => {
         ))}
       </m.p>
 
-      <p className='ea-intro-headline text-ea-ink font-medium'>
+      <p className='ea-intro-headline font-medium'>
         {INTRO.headline.map((line, index) => (
           <m.span
             key={line}
@@ -2367,6 +2367,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-headline {
+  color: #ff1744;
   font-size: 24px;
   line-height: 1.14;
   letter-spacing: -0.01em;
