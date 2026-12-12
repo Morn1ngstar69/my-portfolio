@@ -3226,8 +3226,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-inside-title {
-  color: var(--color-ea-ink);
-  font-size: 8cqh;
+  color: #171a16;
+  font-size: 6.5cqh;
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.02em;
