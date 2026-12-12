@@ -25,7 +25,7 @@ export const collaborators = [
 ];
 
 export const experience = [
-  { role: 'Assistant Manager — Brands and Communications', company: 'AQUA Innovations & Co.', place: 'Dhaka, Bangladesh', period: 'June 2026 — Present', points: ['Support brand development, strategic communication, campaign coordination and organizational initiatives.', 'Coordinate with internal stakeholders on communication planning, execution and business objectives.', 'Contribute to brand-related activities and cross-functional communication.'] },
+  { role: 'Assistant Manager - Brand Communications', company: 'AQUA Innovations & Co.', place: 'Dhaka, Bangladesh', period: 'June 2026 — Present', points: ['Support brand development, strategic communication, campaign coordination and organizational initiatives.', 'Coordinate with internal stakeholders on communication planning, execution and business objectives.', 'Contribute to brand-related activities and cross-functional communication.'] },
   { role: 'Operations and IT Intern', company: 'Mashuk Vacation Homes Rental LLC', place: 'Dubai, UAE', period: 'May 2025 — July 2025', points: ['Supported IT and business operations, coordination, documentation and technology-related activities.', 'Assisted with operational problem solving in a remote international work environment.'] }
 ];
 
