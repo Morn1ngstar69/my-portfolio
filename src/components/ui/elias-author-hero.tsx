@@ -2093,14 +2093,21 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     grid-area: left;
     justify-self: start;
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 240px;
     align-items: center;
-    gap: 8px;
+    gap: 4px 6px;
     color: var(--color-ea-muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    white-space: nowrap;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .ea-nav {
+    --ea-nav-gap: clamp(20px, 2.2vw, 28px);
   }
 
   /* A live dot: a soft ring breathes out from it, slowly, so it reads as present without pulling focus */
