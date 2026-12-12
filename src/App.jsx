@@ -48,11 +48,11 @@ function Header() {
 function CollaboratorStrip() {
   return <section className="collaborators" aria-labelledby="collab-title">
     <div className="collab-heading"><span className="eyebrow">TRUSTED ENVIRONMENTS</span><h2 id="collab-title">Organizations & teams</h2><p>Professional experience, collaborations and community leadership.</p></div>
-    <div className="logo-grid">{collaborators.map((item, i) => <Reveal key={item.name} delay={i * 65}><article className={`logo-card ${item.tone} ${item.current ? 'current' : ''}`}>
+    <div className="logo-grid">{collaborators.map((item, i) => <Reveal key={item.name} delay={i * 65}><a className={`logo-card ${item.tone} ${item.current ? 'current' : ''}`} href={item.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.name} website (opens in a new tab)`}>
       <div className={`logo-frame ${item.name === 'Akij Group' ? 'logo-frame-akij' : ''}`}><img src={item.logo} alt={`${item.name} logo`}/></div>
       <div className="logo-meta"><span>{item.current ? 'CURRENTLY WORKING' : item.context}</span><strong>{item.name}</strong></div>
       {item.current && <b className="current-dot" aria-label="Current workplace"/>}
-    </article></Reveal>)}</div>
+    </a></Reveal>)}</div>
   </section>;
 }
 

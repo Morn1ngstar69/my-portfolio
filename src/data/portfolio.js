@@ -17,11 +17,11 @@ export const profile = {
 };
 
 export const collaborators = [
-  { name: 'JTI', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/jti.webp`, tone: 'light' },
-  { name: 'Akij Group', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/akij-group.webp`, tone: 'light' },
-  { name: 'AUST Career Development Club', context: 'Leadership & community', logo: `${import.meta.env.BASE_URL}logos/aust-cdc.webp`, tone: 'dark' },
-  { name: 'IEOM Society', context: 'Batch Ambassador · 6 months', logo: `${import.meta.env.BASE_URL}logos/ieom-society.png`, tone: 'light' },
-  { name: 'AQUA Innovations & Co.', context: 'Current workplace', logo: `${import.meta.env.BASE_URL}logos/aqua.webp`, tone: 'light', current: true }
+  { name: 'JTI', website: 'https://www.jti.com/en/our-company/where-we-operate/bangladesh', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/jti.webp`, tone: 'light' },
+  { name: 'Akij Group', website: 'https://www.akij.net/', context: 'Brand collaboration', logo: `${import.meta.env.BASE_URL}logos/akij-group.webp`, tone: 'light' },
+  { name: 'AUST Career Development Club', website: 'https://austcdc.org/', context: 'Leadership & community', logo: `${import.meta.env.BASE_URL}logos/aust-cdc.webp`, tone: 'dark' },
+  { name: 'IEOM Society', website: 'https://www.aust.edu/mpe/ipe/student_organization/ieom', context: 'Batch Ambassador · 6 months', logo: `${import.meta.env.BASE_URL}logos/ieom-society.png`, tone: 'light' },
+  { name: 'AQUA Innovations & Co.', website: 'https://aquabd.pro/', context: 'Current workplace', logo: `${import.meta.env.BASE_URL}logos/aqua.webp`, tone: 'light', current: true }
 ];
 
 export const experience = [
