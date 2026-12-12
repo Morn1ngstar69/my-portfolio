@@ -2988,7 +2988,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     font-size: max(13px, 13 * var(--ea-u));
 
     /* Near the bottom edge, or just under the introduction when the screen is too short for that */
-    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
+    top: calc(max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px) + 12px);
     left: 0;
   }
 }
