@@ -13,7 +13,7 @@ export const profile = {
     email: 'mailto:rson367@gmail.com',
     paper: 'https://aclanthology.org/2026.winlp-main.8/'
   },
-  heroImage: `${import.meta.env.BASE_URL}images/sadman-hero.webp`
+  heroImage: `${import.meta.env.BASE_URL}images/sadman-portfolio-portrait.png`
 };
 
 export const collaborators = [
@@ -36,10 +36,13 @@ export const education = [
 ];
 
 export const projects = [
-  { number: '01', title: 'NeatNet', category: 'Computer Vision / Research', description: 'A visual scoring system for assessing urban cleanliness from images. Work covered dataset preparation, feature extraction, model development and comparative evaluation.', stack: ['Python', 'XGBoost', 'Deep CNN1D', 'MLP', 'Autoencoder'], repo: '', demo: '', note: 'Runner-up · Undergraduate Research Poster Exhibition 2026, AUST', visual: 'neatnet' },
-  { number: '02', title: 'Classroom ToDo App', category: 'Mobile / Productivity', description: 'A Flutter-based academic productivity application integrating Google Classroom and Drive services with Firebase. Includes OAuth authentication and classroom data retrieval.', stack: ['Flutter', 'Dart', 'Google Classroom API', 'Google Drive API', 'Firebase'], repo: 'https://github.com/Morn1ngstar69/Classroom_ToDo_App', demo: '', visual: 'classroom' },
-  { number: '03', title: 'Bengali News & Rumor Scraper', category: 'Data Engineering / NLP', description: 'A Python collection pipeline for gathering Bengali news and rumor-related text, organizing extracted content into CSV datasets for downstream NLP analysis.', stack: ['Python', 'Web Scraping', 'CSV', 'NLP'], repo: 'https://github.com/Morn1ngstar69/web_scraping_news', demo: '', visual: 'scraper' },
-  { number: '04', title: 'Interactive Car Simulation', category: 'Creative Technology / 3D', description: 'An interactive computer graphics experience featuring a car moving along a road with dynamic light projection, built with WebGL and Three.js shaders.', stack: ['JavaScript', 'WebGL', 'Three.js', 'Vertex Shaders'], repo: 'https://github.com/Morn1ngstar69/CG-project-4.2-webgl', demo: '', visual: 'webgl' }
+  { number: '01', title: 'NeatNet', category: 'Computer Vision / Research', description: 'A visual scoring system for assessing urban cleanliness from images. Work covered dataset preparation, feature extraction, model development and comparative evaluation.', stack: ['Python', 'XGBoost', 'Deep CNN1D', 'MLP', 'Autoencoder'], repo: '', demo: '', note: 'Runner-up · Undergraduate Research Poster Exhibition 2026, AUST', status: 'Published', visual: 'neatnet' },
+  { number: '02', title: 'Classroom ToDo App', category: 'Mobile / Productivity', description: 'A Flutter-based academic productivity application integrating Google Classroom and Drive services with Firebase. Includes OAuth authentication and classroom data retrieval.', stack: ['Flutter', 'Dart', 'Google Classroom API', 'Google Drive API', 'Firebase'], repo: 'https://github.com/Morn1ngstar69/Classroom_ToDo_App', demo: '', status: 'Completed', visual: 'classroom' },
+  { number: '03', title: 'Bengali News & Rumor Scraper', category: 'Data Engineering / NLP', description: 'A Python collection pipeline for gathering Bengali news and rumor-related text, organizing extracted content into CSV datasets for downstream NLP analysis.', stack: ['Python', 'Web Scraping', 'CSV', 'NLP'], repo: 'https://github.com/Morn1ngstar69/web_scraping_news', demo: '', status: 'Completed', visual: 'scraper' },
+  { number: '04', title: 'Interactive Car Simulation', category: 'Creative Technology / 3D', description: 'An interactive computer graphics experience featuring a car moving along a road with dynamic light projection, built with WebGL and Three.js shaders.', stack: ['JavaScript', 'WebGL', 'Three.js', 'Vertex Shaders'], repo: 'https://github.com/Morn1ngstar69/CG-project-4.2-webgl', demo: '', status: 'Prototype', visual: 'webgl' },
+  { number: '05', title: 'Lingua BD', category: 'Mobile / EdTech', description: 'A Bangla-first language learning application built with Flutter for a practical, accessible multilingual learning experience.', stack: ['Flutter', 'Dart', 'Android', 'iOS'], repo: 'https://github.com/Morn1ngstar69/lingua-bd', demo: '', status: 'Active', visual: 'lingua' },
+  { number: '06', title: 'AQ HRMS', category: 'Web / Operations', description: 'A human-resource management system for organizational operations, employee workflows and internal process coordination.', stack: ['JavaScript', 'HTML', 'CSS'], repo: 'https://github.com/Morn1ngstar69/aq-hrms', demo: '', status: 'Deployed', visual: 'hrms' },
+  { number: '07', title: 'PySpark Employee Network Analysis', category: 'Data / Analytics', description: 'A PySpark-based employee network analysis project exploring organizational relationships and graph-oriented data insights.', stack: ['PySpark', 'Python', 'Jupyter Notebook'], repo: 'https://github.com/Morn1ngstar69/pyspark-employee-network-analysis', demo: '', status: 'Completed', visual: 'spark' }
 ];
 
 export const publication = {

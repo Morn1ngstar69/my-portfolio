@@ -5,11 +5,10 @@ export default function ProjectCard({ project, index }) {
     <Reveal className={`project-card project-${project.visual}`} delay={(index % 2) * 90}>
       <article>
         <div className="project-card-top"><span>{project.number} / SELECTED WORK</span><span className="project-arrow" aria-hidden="true">↗</span></div>
-        <div className="project-art" aria-hidden="true">
-          <span className="art-index">{project.number}</span>
-          <span className="art-word">{project.visual === 'neatnet' ? 'NEAT' : project.visual === 'classroom' ? 'TASK' : project.visual === 'scraper' ? 'DATA' : 'MOVE'}</span>
-          <span className="art-orbit orbit-one"/><span className="art-orbit orbit-two"/>
-          <span className="art-caption">{project.category}</span>
+        <div className="project-kpis" aria-label={`${project.title} project metrics`}>
+          <div className="project-kpi"><span>FOCUS</span><strong>{project.category.split(' / ')[0]}</strong></div>
+          <div className="project-kpi"><span>TECHNOLOGIES</span><strong>{project.stack.length.toString().padStart(2, '0')}</strong></div>
+          <div className="project-kpi"><span>STATUS</span><strong>{project.status || 'Built'}</strong></div>
         </div>
         <div className="project-copy">
           <p className="project-category">{project.category}</p>

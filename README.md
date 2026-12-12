@@ -64,3 +64,63 @@ The current visual direction combines two reference-led ideas without copying ei
 - **Neos Consulting concept:** clearer section hierarchy, proof-point strip, structured experience and service/capability presentation, and more deliberate information flow.
 
 The portfolio keeps its own black / neon-lime / signal-red identity. The motion uses native CSS and the existing IntersectionObserver reveal component; no additional animation dependency was added. Native scrolling remains in place for accessibility and reliability.
+
+
+## Interactive contact footer
+
+The contact section now uses a custom React/CSS 3D portfolio sphere, styled to match the site's black, neon-lime and red palette. It uses the portfolio's existing hero, travel and organization images plus project-title tiles. Visitors can drag the sphere to explore it; the central CTA opens an email to the address in `src/data/portfolio.js`.
+
+No additional dependencies are required.
+
+Run locally:
+
+```bash
+npm install
+npm run dev
+```
+
+Build for Vercel:
+
+```bash
+npm run build
+```
+
+The Vercel project should use the project folder as its Root Directory, `npm run build` as the Build Command, and `dist` as the Output Directory.
+
+
+## Formal editorial visual refresh
+
+The portfolio now uses the supplied formal portrait in the hero and a warm editorial palette inspired by the photo:
+- warm ivory and parchment surfaces
+- walnut-brown details
+- deep navy typography and accents
+- muted brass highlights
+- Playfair Display paired with Manrope and DM Mono
+
+The existing portfolio sections, project information, research details, travel carousel, and interactive closing sphere are retained. The closing sphere has been recoloured to match the walnut / navy / brass theme.
+
+### Deploy
+1. Install dependencies with `npm install`.
+2. Run `npm run build` to create the production build in `dist/`.
+3. Push the updated files to the connected Git repository. Vercel will deploy the new production version automatically.
+
+
+## Development setup
+
+This project uses React + Vite, TypeScript/TSX support, Tailwind CSS v4 and a shadcn-compatible
+`components.json` configuration. The interactive editorial hero is located at
+`src/components/ui/elias-author-hero.tsx`.
+
+```bash
+npm install
+npm run dev
+```
+
+Before deployment, verify the production bundle and TypeScript:
+
+```bash
+npm run build
+npm run typecheck
+```
+
+The hero requires `motion`, `lucide-react`, Tailwind CSS v4 and the `@tailwindcss/vite` plugin.

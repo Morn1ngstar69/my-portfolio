@@ -1,9 +1,33 @@
 import { useEffect, useState } from 'react';
+import Elias from './components/ui/elias-author-hero.tsx';
 import Reveal from './components/Reveal';
 import ProjectCard from './components/ProjectCard';
+import ClosingTilesSphere from './components/ClosingTilesSphere';
 import { profile, collaborators, experience, education, projects, publication, research, skills, credentials, travels } from './data/portfolio';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
+
+function TypingText({ text }) {
+  const [visibleLength, setVisibleLength] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleLength(text.length);
+      return undefined;
+    }
+
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setVisibleLength(index);
+      if (index >= text.length) window.clearInterval(timer);
+    }, 16);
+
+    return () => window.clearInterval(timer);
+  }, [text]);
+
+  return text.slice(0, visibleLength);
+}
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -15,7 +39,7 @@ function Header() {
   }, []);
   const links = [['About', '#about'], ['Experience', '#experience'], ['Selected work', '#work'], ['Research', '#research'], ['Travel', '#travel'], ['Contact', '#contact']];
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-    <a className="brand" href="#home" aria-label="Sadman home"><img src={`${import.meta.env.BASE_URL}brand-mark.svg`} alt=""/><span>SADMAN<span className="lime">.</span></span></a>
+    <a className="brand" href="#top" aria-label="Sadman home"><img src={`${import.meta.env.BASE_URL}brand-mark.svg`} alt=""/><span>SADMAN<span className="lime">.</span></span></a>
     <button className={`menu-toggle ${open ? 'active' : ''}`} onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}><i/><i/></button>
     <nav className={open ? 'nav-open' : ''}>{links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-contact" href={`mailto:${profile.email}`}>Let’s talk <Arrow/></a></nav>
   </header>;
@@ -38,6 +62,18 @@ export default function App() {
   const activeTravel = travels[travelIndex];
   const moveTravel = (direction) => setTravelIndex((current) => (current + direction + travels.length) % travels.length);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => {
+      setTravelIndex((current) => (current + 1) % travels.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    const nextTravel = travels[(travelIndex + 1) % travels.length];
+    const image = new Image();
+    image.src = nextTravel.image;
+  }, [travelIndex]);
+  useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ticking = false;
     const update = () => {
@@ -55,24 +91,102 @@ export default function App() {
 
   return <>
     <div className="scroll-progress" style={{ transform: `scaleX(${progress / 100})` }} />
-    <Header/>
+    <Elias
+      className="sadman-editorial-hero"
+      brand={{ name: 'SADMAN.', href: '#top' }}
+      navLinks={{
+        left: [
+          { label: 'About', href: '#about' },
+          { label: 'Experience', href: '#experience' }
+        ],
+        right: [
+          { label: 'Selected work', href: '#work' },
+          { label: 'Research', href: '#research' }
+        ]
+      }}
+      navCta={{ label: 'Contact', href: '#contact' }}
+      navStatus={{ label: 'Open to opportunities', detail: 'Dhaka, Bangladesh' }}
+      name={{ first: 'SADMAN', last: 'BIN RASHID' }}
+      intro={{
+        roles: ['CSE', 'Researcher', 'Brand & Communications'],
+        headline: ['Technology meets', 'research and creative', 'communication.'],
+        description: 'I build thoughtful digital products, explore machine learning research, and shape brand experiences through technology, strategy and creative execution.'
+      }}
+      portrait={{
+        src: `${import.meta.env.BASE_URL}images/sadman-portfolio-portrait.png`,
+        width: 969,
+        height: 1280,
+        alt: 'Sadman Bin Rashid wearing a navy formal suit'
+      }}
+      books={[
+        {
+          label: 'FEATURED RESEARCH',
+          title: 'NeatNet',
+          coverLines: ['NEAT', 'NET'],
+          topics: ['Computer Vision', 'Machine Learning', 'Urban Analytics'],
+          art: 'days',
+          colors: { cover: '#101410', type: '#b7ff00', spine: '#ff1744' },
+          chapter: 'Research overview',
+          chapterTitle: 'Visual scoring for urban cleanliness',
+          text: 'A computer-vision research project exploring how image features and machine-learning models can assess urban cleanliness. The work involved dataset preparation, feature extraction, model development and comparative evaluation.'
+        },
+        {
+          label: 'PUBLISHED RESEARCH',
+          title: 'Bangla Rumour Research',
+          coverLines: ['BANGLA', 'RUMOUR'],
+          topics: ['NLP', 'BanglaBERT', 'Misinformation'],
+          art: 'lamp',
+          colors: { cover: '#151915', type: '#f1f5ed', spine: '#b7ff00' },
+          chapter: 'Research paper',
+          chapterTitle: 'Linguistic markers of rumour propagation',
+          text: 'A Bangla NLP study investigating linguistic markers associated with rumour propagation, using transformer-based language models and traditional machine-learning approaches. The work was published at EMNLP WiNLP 2026.'
+        },
+        {
+          label: 'SOFTWARE PROJECT',
+          title: 'Classroom ToDo',
+          coverLines: ['CLASS', 'ROOM', 'TODO'],
+          topics: ['Flutter', 'Google APIs', 'Firebase'],
+          art: 'path',
+          colors: { cover: '#101410', type: '#ff1744', spine: '#b7ff00' },
+          chapter: 'Product overview',
+          chapterTitle: 'Academic work, better organized',
+          text: 'A Flutter productivity application integrating Google Classroom and Drive services with Firebase to retrieve academic tasks and help students stay aware of upcoming deadlines.'
+        },
+        {
+          label: 'CREATIVE DEVELOPMENT',
+          title: 'Interactive Car Simulation',
+          coverLines: ['INTER', 'ACTIVE', 'MOTION'],
+          topics: ['WebGL', 'Three.js', 'Creative Technology'],
+          art: 'sunrise',
+          colors: { cover: '#151915', type: '#b7ff00', spine: '#ff1744' },
+          chapter: 'Build overview',
+          chapterTitle: 'A study in light and motion',
+          text: 'An interactive computer-graphics experience featuring a car moving along a road with dynamic light projection, built with WebGL and Three.js shaders.'
+        }
+      ]}
+      bookCard={{ href: '#work', open: 'Explore', close: 'Close and show the next project', folio: '01' }}
+      letter={{
+        eyebrow: 'A NOTE TO THE NEXT ITERATION',
+        greeting: 'Dear tomorrow,',
+        stamp: 'Seal & send',
+        postmark: 'Next version',
+        seal: 'S',
+        sealing: 'Sealed for the next iteration',
+        messages: [
+          'I will keep asking better questions before reaching for familiar answers.',
+          'I will build things that are useful, considered and grounded in evidence.',
+          'I will make room for both technical depth and creative experimentation.',
+          'I will measure progress by what I learn and what I make better.'
+        ],
+        counter: 'Note'
+      }}
+      socialLinks={[
+        { label: 'LinkedIn', href: profile.links.linkedin },
+        { label: 'GitHub', href: profile.links.github },
+        { label: 'Research paper', href: profile.links.paper }
+      ]}
+    />
     <main>
-      <section className="hero" id="home">
-        <div className="hero-noise"/>
-        <div className="hero-photo-wrap"><img className="hero-photo" src={profile.heroImage} alt="Sadman Bin Rashid wearing a dark hoodie, seated in front of a red illuminated installation"/></div>
-        <div className="hero-overlay"/>
-        <div className="hero-top"><span className="hero-kicker"><i/> PORTFOLIO / 2026</span><span className="hero-location">DHAKA, BANGLADESH</span></div>
-        <div className="hero-content">
-          <p className="hero-intro"><span className="line-reveal">INDEPENDENT THINKER.</span><span className="line-reveal delay-one">RESEARCH-DRIVEN BUILDER.</span></p>
-          <h1 className="hero-name"><span className="name-sad">SAD</span><span className="name-man">MAN<span className="name-period">.</span></span></h1>
-          <div className="hero-bottom-content">
-            <div className="hero-role"><span className="eyebrow">SADMAN BIN RASHID</span><p>AI researcher <b>·</b> Data science <b>·</b> Creative developer</p></div>
-          </div>
-        </div>
-        <div className="hero-side-note">CURIOUS BY NATURE / PRECISE BY DESIGN</div>
-        <div className="hero-index">01 <span>—</span> 06</div>
-      </section>
-
       <section className="intro-band">
         <div className="intro-label"><span className="eyebrow">A SHORT INTRODUCTION</span><span>01 / 06</span></div>
         <p>{profile.intro} <em>From a research question to a working product, I care about the thinking behind the build.</em></p>
@@ -131,21 +245,21 @@ export default function App() {
             <div className="travel-stage">
               <article className={`travel-card travel-${activeTravel.mood}`} key={activeTravel.number}>
                 <div className="travel-card-art">
-                  <img className="travel-photo" src={activeTravel.image} alt={activeTravel.imageAlt} loading="lazy" decoding="async"/>
+                  <img className="travel-photo" src={activeTravel.image} alt={activeTravel.imageAlt} decoding="async"/>
                   <span className="travel-art-stamp" aria-hidden="true">{activeTravel.stamp}</span>
                   <span className="travel-art-number" aria-hidden="true">{activeTravel.number} / 06</span>
                   <span className="travel-art-coordinate" aria-hidden="true">TRAVEL JOURNAL · DESTINATION VIEW</span>
                 </div>
                 <div className="travel-card-copy">
                   <div className="travel-card-meta"><span>{activeTravel.region}</span><span>DESTINATION {activeTravel.number}</span></div>
-                  <h3>{activeTravel.title}</h3>
-                  <p>{activeTravel.description}</p>
+                  <h3><TypingText key={`${activeTravel.number}-title`} text={activeTravel.title}/></h3>
+                  <p><TypingText key={`${activeTravel.number}-description`} text={activeTravel.description}/></p>
                   <div className="travel-tags">{activeTravel.highlights.map(place => <span key={place}>{place}</span>)}</div>
                 </div>
               </article>
             </div>
             <div className="travel-controls">
-              <div className="travel-pagination"><strong>{activeTravel.number}</strong><span>/ 06</span><div className="travel-progress"><i style={{width: `${((travelIndex + 1) / travels.length) * 100}%`}}/></div></div>
+              <div className="travel-pagination"><strong>{activeTravel.number}</strong><span>/ 06</span><div className="travel-progress"><i key={travelIndex} style={{width: `${((travelIndex + 1) / travels.length) * 100}%`}}/></div></div>
               <div className="travel-control-buttons">
                 <button type="button" onClick={() => moveTravel(-1)} aria-label="Previous destination">←</button>
                 <button type="button" onClick={() => moveTravel(1)} aria-label="Next destination">→</button>
@@ -164,8 +278,8 @@ export default function App() {
         <Reveal className="credentials"><div><span className="eyebrow">RECOGNITION & LEADERSHIP</span>{credentials.map(item => <p key={item}>{item}</p>)}</div><div><span className="eyebrow">LANGUAGES</span><p>Bangla — Native</p><p>English — Advanced (C1)</p><p>Hindi — Upper Intermediate (B2)</p></div></Reveal>
       </section>
 
-      <section className="contact-section" id="contact"><div className="contact-glow"/><div className="contact-inner"><Reveal><div className="section-head"><span className="eyebrow">07 — CONTACT</span><span className="section-index">OPEN TO THE RIGHT CONVERSATION</span></div><p className="contact-pre">Have a project, research idea or opportunity in mind?</p><h2>Let's make<br/><em>it meaningful.</em></h2><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <Arrow/></a><div className="contact-bottom"><div><span>{profile.location}</span><a href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone}</a></div><div className="social-links"><a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow/></a><a href={profile.links.github} target="_blank" rel="noreferrer">GitHub <Arrow/></a><a href={profile.links.facebook} target="_blank" rel="noreferrer">Facebook <Arrow/></a></div></div></Reveal></div></section>
+      <ClosingTilesSphere/>
     </main>
-    <footer className="footer"><a className="brand" href="#home"><img src={`${import.meta.env.BASE_URL}brand-mark.svg`} alt=""/><span>SADMAN<span className="lime">.</span></span></a><span>DESIGNED WITH INTENT · © {new Date().getFullYear()} SADMAN BIN RASHID</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <footer className="footer"><a className="brand" href="#top"><img src={`${import.meta.env.BASE_URL}brand-mark.svg`} alt=""/><span>SADMAN<span className="lime">.</span></span></a><span>DESIGNED WITH INTENT · © {new Date().getFullYear()} SADMAN BIN RASHID</span><a href="#top">BACK TO TOP ↑</a></footer>
   </>;
 }
