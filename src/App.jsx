@@ -108,7 +108,7 @@ export default function App() {
       navStatus={{ label: 'Open to opportunities', detail: 'Dhaka, Bangladesh' }}
       name={{ first: 'SADMAN', last: 'BIN RASHID' }}
       intro={{
-        roles: ['CSE', 'Researcher', 'Brand & Communications'],
+        roles: ['CSE', 'Researcher', 'Brand Communications'],
         headline: ['Technology meets', 'research and creative', 'communication.'],
         description: 'I build thoughtful digital products, explore machine learning research, and shape brand experiences through technology, strategy and creative execution.'
       }}
