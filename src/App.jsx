@@ -3,9 +3,28 @@ import Elias from './components/ui/elias-author-hero.tsx';
 import Reveal from './components/Reveal';
 import ProjectCard from './components/ProjectCard';
 import ClosingTilesSphere from './components/ClosingTilesSphere';
+import CardStack from './components/ui/card-stack';
 import { profile, collaborators, experience, education, projects, publication, research, skills, credentials, travels } from './data/portfolio';
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
+
+const seoSlides = [
+  { title: 'PageSpeed Insights results', detail: 'Desktop Lighthouse scores: 97 performance, 100 accessibility, 100 best practices and 100 SEO.', image: 'images/seo-aqua-08-pagespeed.png', alt: 'Desktop PageSpeed Insights report showing performance 97, accessibility 100, best practices 100 and SEO 100' },
+  { title: 'AQUA is on Google', detail: 'Google Search Console confirms the AQUA homepage is indexed and eligible to appear in search results.', image: 'images/seo-aqua-01-indexed.png', alt: 'Google Search Console URL inspection showing the AQUA homepage is on Google and indexed' },
+  { title: 'Three months of search growth', detail: 'Search Console performance overview: 65 clicks, 1.02K impressions, 6.4% average CTR and 9.6 average position.', image: 'images/seo-aqua-02-performance.png', alt: 'Three-month AQUA Google Search Console performance chart with 65 clicks and 1.02 thousand impressions' },
+  { title: 'A closer look at search activity', detail: 'Hourly Search Console reporting shows clicks, impressions and average search position over the selected 24-hour period.', image: 'images/seo-aqua-03-hourly.png', alt: 'Hourly Google Search Console performance chart for AQUA' },
+  { title: 'More pages indexed over time', detail: 'The indexing report shows 32 indexed pages and 9 not indexed pages.', image: 'images/seo-aqua-04-indexing.png', alt: 'Google Search Console page indexing report showing 32 indexed pages and 9 not indexed pages' },
+  { title: 'Structured data status', detail: 'The report shows zero invalid items, with no critical issues reported.', image: 'images/seo-aqua-05-structured-data.png', alt: 'Google Search Console unparseable structured data report showing zero invalid items' },
+  { title: 'Google Search milestone', detail: 'AQUA reached 40 clicks from Google Search in the past 28 days, as shown in Search Console Achievements.', image: 'images/seo-aqua-06-achievement.png', alt: 'Google Search Console achievement showing 40 Google Search clicks in 28 days' },
+  { title: 'Performance and indexing trends', detail: 'Search Console overview combines 65 total web search clicks with the indexed-page trend.', image: 'images/seo-aqua-07-overview.png', alt: 'Google Search Console overview of search clicks and page indexing trends' }
+];
+
+const seoCardItems = seoSlides.map((slide) => ({
+  id: slide.image,
+  title: slide.title,
+  imageSrc: `${import.meta.env.BASE_URL}${slide.image}`,
+  alt: slide.alt
+}));
 
 function TypingText({ text }) {
   const [visibleLength, setVisibleLength] = useState(0);
@@ -59,8 +78,20 @@ function CollaboratorStrip() {
 export default function App() {
   const [progress, setProgress] = useState(0);
   const [travelIndex, setTravelIndex] = useState(0);
+  const [seoIndex, setSeoIndex] = useState(0);
+  const [seoDirection, setSeoDirection] = useState(1);
   const activeTravel = travels[travelIndex];
+  const activeSeoSlide = seoSlides[seoIndex];
   const moveTravel = (direction) => setTravelIndex((current) => (current + direction + travels.length) % travels.length);
+  const moveSeo = (direction) => {
+    setSeoDirection(direction);
+    setSeoIndex((current) => (current + direction + seoSlides.length) % seoSlides.length);
+  };
+  const selectSeo = (index) => {
+    const forwardDistance = (index - seoIndex + seoSlides.length) % seoSlides.length;
+    setSeoDirection(forwardDistance <= seoSlides.length / 2 ? 1 : -1);
+    setSeoIndex(index);
+  };
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => {
@@ -101,6 +132,7 @@ export default function App() {
         ],
         right: [
           { label: 'Selected work', href: '#work' },
+          { label: 'SEO work', href: '#seo' },
           { label: 'Research', href: '#research' }
         ]
       }}
@@ -224,9 +256,53 @@ export default function App() {
         <div className="project-grid">{projects.map((project, i) => <ProjectCard key={project.number} project={project} index={i}/>)}</div>
       </section>
 
+      <section className="section seo-section" id="seo" aria-labelledby="seo-title">
+        <div className="seo-inner">
+          <Reveal>
+            <div className="section-head"><span className="eyebrow">04 — SEO CASE STUDY</span><span className="section-index">AQUA INNOVATIONS & CO.</span></div>
+            <div className="seo-heading"><div><h2 className="section-title" id="seo-title">Making search<br/><em>work visible.</em></h2></div><p>Search performance and site health snapshots from my SEO work for AQUA, captured in Google Search Console and PageSpeed Insights.</p></div>
+          </Reveal>
+          <div className="seo-carousel" aria-roledescription="carousel" aria-label="AQUA SEO results">
+            <div className="seo-slide-meta"><span className="eyebrow">SEO PROGRESS / {String(seoIndex + 1).padStart(2, '0')}</span><span>{String(seoIndex + 1).padStart(2, '0')} / {String(seoSlides.length).padStart(2, '0')}</span></div>
+            <CardStack
+              className="seo-card-stack"
+              items={seoCardItems}
+              activeIndex={seoIndex}
+              onChangeIndex={selectSeo}
+              maxVisible={3}
+              cardWidth={960}
+              cardHeight={540}
+              overlap={0.53}
+              spreadDeg={32}
+              perspectivePx={1400}
+              depthPx={110}
+              tiltXDeg={7}
+              activeLiftPx={10}
+              activeScale={1}
+              inactiveScale={0.92}
+              autoAdvance
+              intervalMs={6000}
+              pauseOnHover
+              showDots={false}
+              renderCard={(item) => <img className="seo-card-image" src={item.imageSrc} alt="" draggable={false} loading="lazy" decoding="async"/>}
+            />
+            <div className="seo-slide-caption" aria-live="polite">
+              <div key={seoIndex} className={`seo-slide-copy seo-slide-copy-${seoDirection === 1 ? 'forward' : 'backward'}`}><h3>{activeSeoSlide.title}</h3><p>{activeSeoSlide.detail}</p></div>
+              <div className="seo-controls">
+                <button type="button" onClick={() => moveSeo(-1)} aria-label="Previous SEO result">← <span>PREVIOUS</span></button>
+                <button type="button" onClick={() => moveSeo(1)} aria-label="Next SEO result"><span>NEXT</span> →</button>
+              </div>
+            </div>
+            <div className="seo-pagination" aria-label="Choose an SEO result">
+              {seoSlides.map((slide, index) => <button type="button" key={slide.image} className={index === seoIndex ? 'active' : ''} onClick={() => selectSeo(index)} aria-label={`Show SEO result ${index + 1}: ${slide.title}`} aria-current={index === seoIndex ? 'true' : undefined}/>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="research-section" id="research">
         <div className="research-inner">
-          <Reveal><div className="section-head"><span className="eyebrow">04 — RESEARCH</span><span className="section-index">QUESTIONS WORTH INVESTIGATING</span></div><h2 className="section-title">Evidence over<br/><em>assumption.</em></h2></Reveal>
+          <Reveal><div className="section-head"><span className="eyebrow">05 — RESEARCH</span><span className="section-index">QUESTIONS WORTH INVESTIGATING</span></div><h2 className="section-title">Evidence over<br/><em>assumption.</em></h2></Reveal>
           <Reveal className="publication-card"><div className="publication-top"><span><i/> PEER-REVIEWED PUBLICATION</span><span>WI NLP / 2026</span></div><div className="publication-content"><div className="publication-type">ACL<br/><strong>’26</strong></div><div className="publication-main"><h3>{publication.title}</h3><p className="authors">{publication.authors}</p><p className="venue">{publication.venue}<br/>{publication.details}</p><p className="abstract">{publication.abstract}</p><a className="button-link" href={publication.url} target="_blank" rel="noreferrer">Read the paper <Arrow/></a></div></div><div className="publication-foot"><span>DOI: {publication.doi}</span><span>ASSOCIATION FOR COMPUTATIONAL LINGUISTICS</span></div></Reveal>
           <div className="research-secondary">{research.map((item, i) => <Reveal key={item.title} delay={i * 80}><article><span className="eyebrow">{item.type}</span><h3>{item.title}</h3><p>{item.description}</p><div className="tag-list">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article></Reveal>)}</div>
         </div>
@@ -235,7 +311,7 @@ export default function App() {
       <section className="travel-section" id="travel">
         <div className="travel-inner">
           <Reveal>
-            <div className="section-head"><span className="eyebrow">05 — BEYOND THE WORK</span><span className="section-index">A FEW STAMPS FROM THE JOURNEY</span></div>
+            <div className="section-head"><span className="eyebrow">06 — BEYOND THE WORK</span><span className="section-index">A FEW STAMPS FROM THE JOURNEY</span></div>
             <div className="travel-heading">
               <div><h2 className="section-title">The world<br/><em>in chapters.</em></h2></div>
               <p>Travel has a way of changing the scale of things. These are places, moments and perspectives I’ve carried home.</p>
@@ -274,7 +350,7 @@ export default function App() {
       </section>
 
       <section className="section skills-section">
-        <Reveal><div className="section-head"><span className="eyebrow">06 — CAPABILITIES</span><span className="section-index">TOOLS ARE ONLY THE START</span></div><div className="skills-layout"><h2 className="section-title">The working<br/><em>toolkit.</em></h2><div className="skills-list">{skills.map((skill, i) => <article key={skill.label}><span>0{i + 1}</span><div><h3>{skill.label}</h3><p>{skill.items}</p></div></article>)}</div></div></Reveal>
+        <Reveal><div className="section-head"><span className="eyebrow">07 — CAPABILITIES</span><span className="section-index">TOOLS ARE ONLY THE START</span></div><div className="skills-layout"><h2 className="section-title">The working<br/><em>toolkit.</em></h2><div className="skills-list">{skills.map((skill, i) => <article key={skill.label}><span>0{i + 1}</span><div><h3>{skill.label}</h3><p>{skill.items}</p></div></article>)}</div></div></Reveal>
         <Reveal className="credentials"><div><span className="eyebrow">RECOGNITION & LEADERSHIP</span>{credentials.map(item => <p key={item}>{item}</p>)}</div><div><span className="eyebrow">LANGUAGES</span><p>Bangla — Native</p><p>English — Advanced (C1)</p><p>Hindi — Upper Intermediate (B2)</p></div></Reveal>
       </section>
 

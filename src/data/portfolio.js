@@ -78,6 +78,18 @@ export const credentials = [
 export const travels = [
   {
     number: '01',
+    country: 'China',
+    region: 'Beijing · Shanghai',
+    title: 'Ancient walls, future skylines',
+    description: 'Visited the Great Wall of China in Beijing and explored Shanghai, including Shanghai Tower, the Bund and a memorable Bund cruise.',
+    highlights: ['Great Wall of China', 'Shanghai Tower', 'The Bund', 'Bund cruise'],
+    mood: 'china',
+    stamp: 'PAST / FUTURE',
+    image: `${import.meta.env.BASE_URL}images/travel-china.jpg`,
+    imageAlt: 'The Great Wall winding across wooded mountains in China'
+  },
+  {
+    number: '02',
     country: 'India',
     region: 'Sikkim',
     title: 'Winter at the edge of the border',
@@ -89,7 +101,7 @@ export const travels = [
     imageAlt: 'Snow-capped peaks in the Himalayas'
   },
   {
-    number: '02',
+    number: '03',
     country: 'Thailand',
     region: 'Bangkok · Krabi · Phi Phi Islands',
     title: 'Tropical coastlines & Maya Bay',
@@ -101,7 +113,7 @@ export const travels = [
     imageAlt: 'Turquoise water and limestone cliffs at Maya Bay, Thailand'
   },
   {
-    number: '03',
+    number: '04',
     country: 'Malaysia',
     region: 'Langkawi · Kuala Lumpur',
     title: 'Island roads to city heights',
@@ -113,7 +125,7 @@ export const travels = [
     imageAlt: 'The Petronas Towers above the Kuala Lumpur skyline'
   },
   {
-    number: '04',
+    number: '05',
     country: 'Singapore',
     region: 'Marina Bay · Sentosa',
     title: 'A city built for discovery',
@@ -125,7 +137,7 @@ export const travels = [
     imageAlt: 'Marina Bay Sands and Gardens by the Bay at sunset in Singapore'
   },
   {
-    number: '05',
+    number: '06',
     country: 'Philippines',
     region: 'Manila',
     title: 'History in the middle of city life',
@@ -135,17 +147,5 @@ export const travels = [
     stamp: 'INTRAMUROS',
     image: `${import.meta.env.BASE_URL}images/travel-philippines.jpg`,
     imageAlt: 'A turquoise bay framed by limestone cliffs in the Philippines'
-  },
-  {
-    number: '06',
-    country: 'China',
-    region: 'Beijing · Shanghai',
-    title: 'Ancient walls, future skylines',
-    description: 'Visited the Great Wall of China in Beijing and explored Shanghai, including Shanghai Tower, the Bund and a memorable Bund cruise.',
-    highlights: ['Great Wall of China', 'Shanghai Tower', 'The Bund', 'Bund cruise'],
-    mood: 'china',
-    stamp: 'PAST / FUTURE',
-    image: `${import.meta.env.BASE_URL}images/travel-china.jpg`,
-    imageAlt: 'The Great Wall winding across wooded mountains in China'
   }
 ];
