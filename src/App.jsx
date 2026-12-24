@@ -131,6 +131,7 @@ export default function App() {
           { label: 'Experience', href: '#experience' }
         ],
         right: [
+          { label: 'Search presence', href: '#search-presence' },
           { label: 'Selected work', href: '#work' },
           { label: 'SEO work', href: '#seo' },
           { label: 'Research', href: '#research' }
@@ -220,7 +221,7 @@ export default function App() {
     />
     <main>
       <section className="intro-band">
-        <div className="intro-label"><span className="eyebrow">A SHORT INTRODUCTION</span><span>01 / 06</span></div>
+        <div className="intro-label"><span className="eyebrow">A SHORT INTRODUCTION</span><span>01 / 08</span></div>
         <p>{profile.intro} <em>From a research question to a working product, I care about the thinking behind the build.</em></p>
       </section>
 
@@ -251,15 +252,42 @@ export default function App() {
         <div className="proof-item"><strong>06</strong><span>Countries explored<br/>Curiosity beyond work</span></div>
       </section>
 
+      <section className="section presence-section" id="search-presence" aria-labelledby="presence-title">
+        <div className="presence-inner">
+          <Reveal>
+            <div className="section-head"><span className="eyebrow">03 — PERSONAL SEARCH PRESENCE</span><span className="section-index">GOOGLE SEARCH · SADMAN BIN RASHID</span></div>
+            <div className="presence-layout">
+              <figure className="presence-figure">
+                <div className="presence-figure-label"><span>SEARCH SNAPSHOT / PERSONAL BRAND</span><span>GOOGLE · WEB</span></div>
+                <img src={`${import.meta.env.BASE_URL}images/seo-search-presence.png`} alt="Google search results for Sadman Bin Rashid, showing an AI Overview and results from ACL Anthology, Facebook, and LinkedIn." loading="lazy" decoding="async"/>
+                <figcaption><span>One search connects my professional profile, research, and social presence.</span><a href={`${import.meta.env.BASE_URL}images/seo-search-presence.png`} target="_blank" rel="noopener noreferrer">VIEW FULL SCREENSHOT <Arrow/></a></figcaption>
+              </figure>
+              <div className="presence-copy">
+                <h2 className="section-title" id="presence-title">A name that<br/><em>leads back to my work.</em></h2>
+                <p>Search results for “Sadman Bin Rashid” bring together my professional background, published research, portfolio, and social profiles. This snapshot shows how those parts of my online presence connect.</p>
+                <div className="presence-links" aria-label="Find me online">
+                  <a className="presence-link" href="#top"><span>PORTFOLIO</span><strong>My website <Arrow/></strong></a>
+                  <a className="presence-link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><span>PROFESSIONAL PROFILE</span><strong>LinkedIn <Arrow/></strong></a>
+                  <a className="presence-link" href={profile.links.paper} target="_blank" rel="noopener noreferrer"><span>PUBLISHED RESEARCH</span><strong>ACL Anthology <Arrow/></strong></a>
+                  <a className="presence-link" href={profile.links.facebook} target="_blank" rel="noopener noreferrer"><span>SOCIAL PROFILE</span><strong>Facebook <Arrow/></strong></a>
+                  <a className="presence-link" href={profile.links.github} target="_blank" rel="noopener noreferrer"><span>PROJECTS & CODE</span><strong>GitHub <Arrow/></strong></a>
+                </div>
+                <p className="presence-note">Search results can change over time and vary by location.</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="section work-section" id="work">
-        <Reveal><div className="section-head"><span className="eyebrow">03 — SELECTED WORK</span><span className="section-index">IDEAS, EXPERIMENTS & BUILDS</span></div><div className="work-intro"><h2 className="section-title">Work with<br/><em>a point of view.</em></h2><p>Selected projects across applied machine learning, language technology, software and creative computing.</p></div></Reveal>
+        <Reveal><div className="section-head"><span className="eyebrow">04 — SELECTED WORK</span><span className="section-index">IDEAS, EXPERIMENTS & BUILDS</span></div><div className="work-intro"><h2 className="section-title">Work with<br/><em>a point of view.</em></h2><p>Selected projects across applied machine learning, language technology, software and creative computing.</p></div></Reveal>
         <div className="project-grid">{projects.map((project, i) => <ProjectCard key={project.number} project={project} index={i}/>)}</div>
       </section>
 
       <section className="section seo-section" id="seo" aria-labelledby="seo-title">
         <div className="seo-inner">
           <Reveal>
-            <div className="section-head"><span className="eyebrow">04 — SEO CASE STUDY</span><span className="section-index">AQUA INNOVATIONS & CO.</span></div>
+            <div className="section-head"><span className="eyebrow">05 — SEO CASE STUDY</span><span className="section-index">AQUA INNOVATIONS & CO.</span></div>
             <div className="seo-heading"><div><h2 className="section-title" id="seo-title">Making search<br/><em>work visible.</em></h2></div><p>Search performance and site health snapshots from my SEO work for AQUA, captured in Google Search Console and PageSpeed Insights.</p></div>
           </Reveal>
           <div className="seo-carousel" aria-roledescription="carousel" aria-label="AQUA SEO results">
@@ -302,7 +330,7 @@ export default function App() {
 
       <section className="research-section" id="research">
         <div className="research-inner">
-          <Reveal><div className="section-head"><span className="eyebrow">05 — RESEARCH</span><span className="section-index">QUESTIONS WORTH INVESTIGATING</span></div><h2 className="section-title">Evidence over<br/><em>assumption.</em></h2></Reveal>
+          <Reveal><div className="section-head"><span className="eyebrow">06 — RESEARCH</span><span className="section-index">QUESTIONS WORTH INVESTIGATING</span></div><h2 className="section-title">Evidence over<br/><em>assumption.</em></h2></Reveal>
           <Reveal className="publication-card"><div className="publication-top"><span><i/> PEER-REVIEWED PUBLICATION</span><span>WI NLP / 2026</span></div><div className="publication-content"><div className="publication-type">ACL<br/><strong>’26</strong></div><div className="publication-main"><h3>{publication.title}</h3><p className="authors">{publication.authors}</p><p className="venue">{publication.venue}<br/>{publication.details}</p><p className="abstract">{publication.abstract}</p><a className="button-link" href={publication.url} target="_blank" rel="noreferrer">Read the paper <Arrow/></a></div></div><div className="publication-foot"><span>DOI: {publication.doi}</span><span>ASSOCIATION FOR COMPUTATIONAL LINGUISTICS</span></div></Reveal>
           <div className="research-secondary">{research.map((item, i) => <Reveal key={item.title} delay={i * 80}><article><span className="eyebrow">{item.type}</span><h3>{item.title}</h3><p>{item.description}</p><div className="tag-list">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article></Reveal>)}</div>
         </div>
@@ -311,7 +339,7 @@ export default function App() {
       <section className="travel-section" id="travel">
         <div className="travel-inner">
           <Reveal>
-            <div className="section-head"><span className="eyebrow">06 — BEYOND THE WORK</span><span className="section-index">A FEW STAMPS FROM THE JOURNEY</span></div>
+            <div className="section-head"><span className="eyebrow">07 — BEYOND THE WORK</span><span className="section-index">A FEW STAMPS FROM THE JOURNEY</span></div>
             <div className="travel-heading">
               <div><h2 className="section-title">The world<br/><em>in chapters.</em></h2></div>
               <p>Travel has a way of changing the scale of things. These are places, moments and perspectives I’ve carried home.</p>
@@ -350,7 +378,7 @@ export default function App() {
       </section>
 
       <section className="section skills-section">
-        <Reveal><div className="section-head"><span className="eyebrow">07 — CAPABILITIES</span><span className="section-index">TOOLS ARE ONLY THE START</span></div><div className="skills-layout"><h2 className="section-title">The working<br/><em>toolkit.</em></h2><div className="skills-list">{skills.map((skill, i) => <article key={skill.label}><span>0{i + 1}</span><div><h3>{skill.label}</h3><p>{skill.items}</p></div></article>)}</div></div></Reveal>
+        <Reveal><div className="section-head"><span className="eyebrow">08 — CAPABILITIES</span><span className="section-index">TOOLS ARE ONLY THE START</span></div><div className="skills-layout"><h2 className="section-title">The working<br/><em>toolkit.</em></h2><div className="skills-list">{skills.map((skill, i) => <article key={skill.label}><span>0{i + 1}</span><div><h3>{skill.label}</h3><p>{skill.items}</p></div></article>)}</div></div></Reveal>
         <Reveal className="credentials"><div><span className="eyebrow">RECOGNITION & LEADERSHIP</span>{credentials.map(item => <p key={item}>{item}</p>)}</div><div><span className="eyebrow">LANGUAGES</span><p>Bangla — Native</p><p>English — Advanced (C1)</p><p>Hindi — Upper Intermediate (B2)</p></div></Reveal>
       </section>
 

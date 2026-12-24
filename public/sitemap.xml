@@ -1,6 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.sadmanrashid.site/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-search-presence.png</image:loc>
+      <image:caption>Google search results for Sadman Bin Rashid, showing professional, research, and social profiles.</image:caption>
+      <image:title>Sadman Bin Rashid search presence</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-08-pagespeed.png</image:loc>
+      <image:caption>PageSpeed Insights results for the AQUA website.</image:caption>
+      <image:title>AQUA PageSpeed Insights</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-01-indexed.png</image:loc>
+      <image:caption>Google Search Console URL inspection for the AQUA website.</image:caption>
+      <image:title>AQUA URL indexing result</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-02-performance.png</image:loc>
+      <image:caption>Three-month Google Search Console performance report for AQUA.</image:caption>
+      <image:title>AQUA search performance</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-03-hourly.png</image:loc>
+      <image:caption>Hourly Google Search Console performance report for AQUA.</image:caption>
+      <image:title>AQUA hourly search activity</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-04-indexing.png</image:loc>
+      <image:caption>Google Search Console page indexing report for AQUA.</image:caption>
+      <image:title>AQUA indexed pages</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-05-structured-data.png</image:loc>
+      <image:caption>Google Search Console structured data status for AQUA.</image:caption>
+      <image:title>AQUA structured data status</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-06-achievement.png</image:loc>
+      <image:caption>Google Search Console achievement for AQUA.</image:caption>
+      <image:title>AQUA Google Search milestone</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sadmanrashid.site/images/seo-aqua-07-overview.png</image:loc>
+      <image:caption>Google Search Console search performance and indexing overview for AQUA.</image:caption>
+      <image:title>AQUA search and indexing overview</image:title>
+    </image:image>
   </url>
 </urlset>
